@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jetson-energy"
+version = "0.1.0"
+description = "Measure energy/power consumption of workloads on Jetson hardware."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+energy = "jetson_energy.cli:main"
+
+[project.optional-dependencies]
+analysis = ["pandas", "matplotlib"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = [
+    "hardware: requires real Jetson power-monitoring hardware",
+]
+addopts = "-m \"not hardware\""
+testpaths = ["tests"]
